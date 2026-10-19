@@ -58,7 +58,7 @@ O **Poupy** é um software de finanças pessoais feito em Python para quem **nã
 
 ## 👤 Autor
 
-Desenvolvido por **Ivan**.
+Desenvolvido por **Roberivan**.
 
 ## 📄 Licença
 
