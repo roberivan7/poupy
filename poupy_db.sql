@@ -1,24 +1,25 @@
 /* Lógico_1: */
 
 CREATE TABLE Dados_usuario (
-    data_nasc DATE,
-    nome VARCHAR
+    data_nasc DATE NOT NULL,
+    nome VARCHAR NOT NULL,
+    saldo DOUBLE NOT NULL DEFAULT 0;
 );
 
 CREATE TABLE metas (
-    nome VARCHAR,
-    valor_alvo DOUBLE,
+    nome VARCHAR NOT NULL,
+    valor_alvo DOUBLE NOT NULL,
     id_meta INTEGER PRIMARY KEY AUTO_INCREMENT,
-    data_alvo DATE
+    data_alvo DATE NOT NULL
 );
 
 CREATE TABLE categoria (
-    limite_mensal FLOAT,
-    ativa ENUM,
+    limite_mensal FLOAT NOT NULL DEFAULT 0,
+    ativa ENUM("true", "false") NOT NULL DEFAULT "true",
     id_categoria INTEGER PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR,
-    tipo ENUM("receita", "despesa"),
-    natureza ENUM("fixo", "variavel","extra")
+    nome VARCHAR NOT NULL,
+    tipo ENUM("receita", "despesa") NOT NULL,
+    natureza ENUM("fixo", "variavel","extra") NOT NULL
 );
 
 INSERT INTO categoria -- Categorias (Padrão): Moradia, Alimentação, Transporte, Saúde, Lazer, Contas, Sonho, Outros 
@@ -35,12 +36,12 @@ VALUES
 (DEFAULT,'Renda Extra','true','receita','extra');
 
 CREATE TABLE lancamentos (
-    data DATE,
-    descricao VARCHAR,
-    valor FLOAT,
+    data DATE NOT NULL,
+    descricao VARCHAR NOT NULL,
+    valor FLOAT NOT NULL,
     id_lancamento INTEGER PRIMARY KEY AUTO_INCREMENT,
-    fk_metas_id_meta INTEGER,
-    fk_categoria_id_categoria INTEGER,
+    fk_metas_id_meta INTEGER NOT NULL,
+    fk_categoria_id_categoria INTEGER NOT NULL,
     hora_lancamento TEXT DEFAULT current_TIMESTAMP
 );
  
