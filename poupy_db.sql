@@ -8,24 +8,24 @@ CREATE TABLE Dados_usuario (
 CREATE TABLE metas (
     nome VARCHAR,
     valor_alvo DOUBLE,
-    id_meta INTEGER PRIMARY KEY,
+    id_meta INTEGER PRIMARY KEY AUTO_INCREMENT,
     data_alvo DATE
 );
 
 CREATE TABLE categoria (
     limite_mensal FLOAT,
     ativa ENUM,
-    id_categoria INTEGER PRIMARY KEY,
+    id_categoria INTEGER PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR,
-    tipo ENUM,
-    natureza ENUM
+    tipo ENUM("Receita", "Despesa"),
+    natureza ENUM("Fixo", "Variavel","Extra")
 );
 
 CREATE TABLE lancamentos (
     data DATE,
     descricao VARCHAR,
     valor FLOAT,
-    id_lancamento INTEGER PRIMARY KEY,
+    id_lancamento INTEGER PRIMARY KEY AUTO_INCREMENT,
     fk_metas_id_meta INTEGER,
     fk_categoria_id_categoria INTEGER,
     hora_lancamento TIMESTAMP
