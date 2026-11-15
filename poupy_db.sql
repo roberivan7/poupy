@@ -18,7 +18,7 @@ CREATE TABLE categoria (
     ativa ENUM("true", "false") NOT NULL DEFAULT "true",
     id_categoria INTEGER PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR NOT NULL,
-    tipo ENUM("receita", "despesa") NOT NULL,
+    tipo ENUM("receita", "despesa","doacao","emprestimo") NOT NULL,
     natureza ENUM("fixo", "variavel","extra") NOT NULL
 );
 
