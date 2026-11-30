@@ -32,27 +32,27 @@ CREATE TABLE lancamentos (
     fk_Dados_usuario_id INTEGER
 );
  
-    ALTER TABLE metas ADD CONSTRAINT FK_metas_2
-        FOREIGN KEY (fk_Dados_usuario_id)
-        REFERENCES Dados_usuario (id)
-        ON DELETE RESTRICT;
-    
-    ALTER TABLE categoria ADD CONSTRAINT FK_categoria_2
-        FOREIGN KEY (fk_Dados_usuario_id)
-        REFERENCES Dados_usuario (id)
-        ON DELETE CASCADE;
-    
-    ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_2
-        FOREIGN KEY (fk_metas_id_meta)
-        REFERENCES metas (id_meta)
-        ON DELETE CASCADE;
-    
-    ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_3
-        FOREIGN KEY (fk_categoria_id_categoria)
-        REFERENCES categoria (id_categoria)
-        ON DELETE RESTRICT;
-    
-    ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_4
-        FOREIGN KEY (fk_Dados_usuario_id)
-        REFERENCES Dados_usuario (id)
-        ON DELETE CASCADE;
+ALTER TABLE metas ADD CONSTRAINT FK_metas_2
+    FOREIGN KEY (fk_Dados_usuario_id)
+    REFERENCES Dados_usuario (id)
+    ON DELETE RESTRICT;
+
+ALTER TABLE categoria ADD CONSTRAINT FK_categoria_2
+    FOREIGN KEY (fk_Dados_usuario_id)
+    REFERENCES Dados_usuario (id)
+    ON DELETE CASCADE;
+
+ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_2
+    FOREIGN KEY (fk_metas_id_meta)
+    REFERENCES metas (id_meta)
+    ON DELETE CASCADE;
+
+ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_3
+    FOREIGN KEY (fk_categoria_id_categoria)
+    REFERENCES categoria (id_categoria)
+    ON DELETE RESTRICT;
+
+ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_4
+    FOREIGN KEY (fk_Dados_usuario_id)
+    REFERENCES Dados_usuario (id)
+    ON DELETE CASCADE;
