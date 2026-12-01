@@ -14,26 +14,43 @@ def cadastrar_lancamento(descricao, valor, categoria_id, meta_id, id_user):
         (DEFAULT, DAFAULT, %s, %d, %d, %d, %d);
         """%(descricao, valor, meta_id, categoria_id,id_user))
         cursor.commit()
-    
     # ======================== Moficar valores dentro do saldo ============================================
 
-        cursor.execute("""
-        SELECT MAX(id_lancamento) FROM lancamentos;
-        """)
-        linha_id = cursor.fetchone()
+        # cursor.execute("""
+        # SELECT MAX(id_lancamento) FROM lancamentos;
+        # """) #-> Aqui seria para pegar o lançamento mais recente da tabela
+        # linha_id = cursor.fetchone()
 
         cursor.execute(f"""
-        SELECT valor FROM lancamentos WHERE id_lancamento = {linha_id};
+        SELECT valor FROM lancamentos WHERE id_lancamento = MAX(id_lancamento);
         """)
-        valor = cursor.fetchone()
+        valor_id = cursor.fetchone()
 
-        cursor.execute("""
-        SELECT 
+        cursor.execute(f"""
+        SELECT saldo FROM dados_usuario;
         """)
+        saldo_atual = cursor.fetchone()
+
+        cursor.execute(f"""
+        SELECT lancamentos.valor, categoria.tipo
+        FROM lancamentos
+        JOIN INNER categoria ON lancamentos.id_lancamento = categoria.id_categoria
+        WHERE lancamentos.id_lancamento = {valor_id}
+        """)
+        tipo_valor = cursor.fetchone()
 
 
-        if()
-
+        if(tipo_valor[1] == 'despesa' or tipo_valor[1] == 'doacao' or tipo_valor[1] == 'emprestimo'):
+            cursor.execute(f"""
+                           UPDATE dados_usuario SET saldo={saldo_atual - tipo_valor[1]} WHERE id = 1;
+                           """)
+            cursor.commit() # aqui foi diminuido um valor, e esse valor foi atualizado dentro do saldo.
+        elif(tipo_valor[1] == 'receita'):
+            cursor.execute(f"""
+                           UPDATE dados_usuario SET saldo={saldo_atual + tipo_valor[1]} WHERE id = 1;
+                           """)
+            cursor.commit() # aqui foi adicionado um novo valore dentro do saldo.
+            
 
 
     return print("Valores do Lançamento foram salvo com Sucesso !")
