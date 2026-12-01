@@ -7,52 +7,32 @@ CREATE TABLE dados_usuario (
 
 CREATE TABLE metas (
     id_meta INTEGER PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR NOT NULL,
+    nome VARCHAR(100) NOT NULL,
     valor_alvo DOUBLE NOT NULL,
     data_alvo DATE NOT NULL,
-    fk_Dados_usuario_id INTEGER
+    fk_Dados_usuario_id INTEGER,
+    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE RESTRICT
 );
 
 CREATE TABLE categoria (
     id_categoria INTEGER PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR NOT NULL,
-    ativa ENUM("true", "false") NOT NULL DEFAULT "true",
-    tipo ENUM("receita", "despesa","doacao","emprestimo") NOT NULL,
-    natureza ENUM("fixo", "variavel","extra") NOT NULL,
-    fk_Dados_usuario_id INTEGER
+    nome VARCHAR(100) NOT NULL,
+    ativa BOOLEAN NOT NULL DEFAULT TRUE,
+    tipo ENUM('receita', 'despesa', 'doacao', 'emprestimo') NOT NULL,
+    natureza ENUM('fixo', 'variavel', 'extra') NOT NULL,
+    fk_Dados_usuario_id INTEGER,
+    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE CASCADE
 );
 
 CREATE TABLE lancamentos (
     id_lancamento INTEGER PRIMARY KEY AUTO_INCREMENT,
     criado_em DATE DEFAULT (CURRENT_DATE) NOT NULL, -- data será criado automaticamente
-    descricao VARCHAR NULL,
+    descricao VARCHAR(200) NULL,
     valor DOUBLE NOT NULL,
     fk_metas_id_meta INTEGER,
     fk_categoria_id_categoria INTEGER,
-    fk_Dados_usuario_id INTEGER
+    fk_Dados_usuario_id INTEGER,
+    FOREIGN KEY (fk_metas_id_meta) REFERENCES metas (id_meta) ON DELETE CASCADE,
+    FOREIGN KEY (fk_categoria_id_categoria) REFERENCES categoria (id_categoria) ON DELETE RESTRICT,
+    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE CASCADE
 );
- 
-ALTER TABLE metas ADD CONSTRAINT FK_metas_2
-    FOREIGN KEY (fk_Dados_usuario_id)
-    REFERENCES Dados_usuario (id)
-    ON DELETE RESTRICT;
-
-ALTER TABLE categoria ADD CONSTRAINT FK_categoria_2
-    FOREIGN KEY (fk_Dados_usuario_id)
-    REFERENCES Dados_usuario (id)
-    ON DELETE CASCADE;
-
-ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_2
-    FOREIGN KEY (fk_metas_id_meta)
-    REFERENCES metas (id_meta)
-    ON DELETE CASCADE;
-
-ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_3
-    FOREIGN KEY (fk_categoria_id_categoria)
-    REFERENCES categoria (id_categoria)
-    ON DELETE RESTRICT;
-
-ALTER TABLE lancamentos ADD CONSTRAINT FK_lancamentos_4
-    FOREIGN KEY (fk_Dados_usuario_id)
-    REFERENCES Dados_usuario (id)
-    ON DELETE CASCADE;
