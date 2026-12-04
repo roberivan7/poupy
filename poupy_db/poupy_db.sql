@@ -10,8 +10,8 @@ CREATE TABLE metas (
     nome VARCHAR(100) NOT NULL,
     valor_alvo DOUBLE NOT NULL,
     data_alvo DATE NOT NULL,
-    fk_Dados_usuario_id INTEGER,
-    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE RESTRICT
+    fk_dados_usuario_id INTEGER,
+    FOREIGN KEY (fk_dados_usuario_id) REFERENCES dados_usuario (id) ON DELETE RESTRICT
 );
 
 CREATE TABLE categoria (
@@ -20,8 +20,8 @@ CREATE TABLE categoria (
     ativa BOOLEAN NOT NULL DEFAULT TRUE,
     tipo ENUM('receita', 'despesa', 'doacao', 'emprestimo') NOT NULL,
     natureza ENUM('fixo', 'variavel', 'extra') NOT NULL,
-    fk_Dados_usuario_id INTEGER,
-    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE CASCADE
+    fk_dados_usuario_id INTEGER,
+    FOREIGN KEY (fk_dados_usuario_id) REFERENCES dados_usuario (id) ON DELETE CASCADE
 );
 
 CREATE TABLE lancamentos (
@@ -31,8 +31,21 @@ CREATE TABLE lancamentos (
     valor DOUBLE NOT NULL,
     fk_metas_id_meta INTEGER,
     fk_categoria_id_categoria INTEGER,
-    fk_Dados_usuario_id INTEGER,
+    fk_dados_usuario_id INTEGER,
     FOREIGN KEY (fk_metas_id_meta) REFERENCES metas (id_meta) ON DELETE CASCADE,
     FOREIGN KEY (fk_categoria_id_categoria) REFERENCES categoria (id_categoria) ON DELETE RESTRICT,
-    FOREIGN KEY (fk_Dados_usuario_id) REFERENCES Dados_usuario (id) ON DELETE CASCADE
+    FOREIGN KEY (fk_dados_usuario_id) REFERENCES dados_usuario (id) ON DELETE CASCADE
 );
+
+INSERT INTO categoria -- Categorias (Padrão): Moradia, Alimentação, Transporte, Saúde, Lazer, Contas, Sonho, Outros 
+VALUES
+(DEFAULT,'Moradia','true','despesa','variavel',1),
+(DEFAULT,'Alimentação','true','despesa','variavel',1),
+(DEFAULT,'Transporte','true','despesa','variavel',1),
+(DEFAULT,'Saúde','true','despesa','variavel',1),
+(DEFAULT,'Lazer','true','despesa','variavel',1),
+(DEFAULT,'Contas','true','despesa','variavel',1),
+(DEFAULT,'Sonho','true','despesa','variavel',1),
+(DEFAULT,'Outros','true','despesa','variavel',1),
+(DEFAULT,'Salário','true','receita','fixo',1),
+(DEFAULT,'Renda Extra','true','receita','extra',1);
