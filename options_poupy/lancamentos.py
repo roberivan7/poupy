@@ -38,6 +38,9 @@ def cadastrar_lancamento(descricao, valor, categoria_id, meta_id, id_user):
 
 def excluir_lancamento(id):
     with conect_db.cursor() as cursor:
+
+        # Descobra qual será o erro do mysql para apagar a categoria ativo, para inserir um exceção onde retorne um mensagem para o usuario
+
         try:                
             cursor.execute(f"""
             DELETE FROM categoria WHERE id_lancamento={id};
