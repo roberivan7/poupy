@@ -1,7 +1,6 @@
 import pymysql
-import conect_db
-
-
+import poupy_db.conect_db as conect_db
+import services_py as service
 
 def cadastro_usuario(nomeUser, dataNasc):
     while(True):
@@ -29,7 +28,7 @@ def cadastro_usuario(nomeUser, dataNasc):
     
     try:
         with conect_db.dados_conexao.cursor() as cursor:
-            cursor.execute("INSERT INTO usuario VALUES (DEFAULT,%s,%s,DEFAULT);",(conversor_data(dataNasc),nomeUser))
+            cursor.execute("INSERT INTO usuario VALUES (DEFAULT,%s,%s,DEFAULT);",(service.conversor_data(dataNasc),nomeUser))
             cursor.commit()
             print("Informações incluidas com sucesso !!!")
 
@@ -58,3 +57,24 @@ def cadastro_usuario(nomeUser, dataNasc):
     finally:
         cursor.close()
     return print("Dados do Usuário salvo com Sucesso !")
+
+def firstAccess():
+    print("""
+          ██████╗  ██████╗ ██╗   ██╗██████╗ ██╗   ██╗
+          ██╔══██╗██╔═══██╗██║   ██║██╔══██╗╚██╗ ██╔╝
+          ██████╔╝██║   ██║██║   ██║██████╔╝ ╚████╔╝
+          ██╔═══╝ ██║   ██║██║   ██║██╔═══╝   ╚██╔╝
+          ██║     ╚██████╔╝╚██████╔╝██║        ██║
+          ╚═╝      ╚═════╝  ╚═════╝ ╚═╝        ╚═╝
+        
+          Bem-vindo(a) ao Poupy! Seu dinheiro organizado, sem perder tempo.
+                       """)
+    
+    print(" 😀 Percebe que você é novo Aqui, para continuar preciso de alguns dados !!!\n\n")
+    nameUser = input("Qual é o seu nome completo ->: ")
+    ageUser = input("""
+                    Qual é a sua data de nascimento ?
+                    obs: informe nesse formato "dd/mm/aaaa"
+                    ->: """)
+    cadastro_usuario(nameUser,ageUser)
+    
